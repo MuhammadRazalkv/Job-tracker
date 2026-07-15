@@ -96,9 +96,11 @@ export default function ApplicationForm() {
             {fields.map(([label, key]) => (
               <label key={key} className="text-sm font-medium">
                 {label}
+
                 {["company", "jobTitle"].includes(key) && (
                   <span className="text-red-500"> *</span>
                 )}
+
                 <input
                   type={
                     key === "applicationDate"
@@ -108,8 +110,17 @@ export default function ApplicationForm() {
                         : "text"
                   }
                   className={inputClass + " mt-2"}
-                  {...register(key)}
+                  {...register(
+                    key,
+                    key === "salaryMin" || key === "salaryMax"
+                      ? {
+                          setValueAs: (value) =>
+                            value === "" ? undefined : Number(value),
+                        }
+                      : undefined,
+                  )}
                 />
+
                 {key in errors && (
                   <span className="mt-1 block text-xs text-red-500">
                     {errors[key]?.message}

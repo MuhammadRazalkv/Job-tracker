@@ -16,7 +16,7 @@ export const applicationSchema = z.object({
   recruiterName: z.string(),
   recruiterEmail: z.union([
     z.literal(""),
-    z.string().email("Enter a valid email"),
+    z.email("Enter a valid email"),
   ]),
   recruiterPhone: z.string(),
   notes: z.string(),
