@@ -1,0 +1,3 @@
+import { create } from 'zustand'; import type { Activity, Interview, JobApplication, Task } from '../types'; import { repo } from '../repositories';
+interface State{applications:JobApplication[];interviews:Interview[];tasks:Task[];activities:Activity[];loading:boolean;search:string;refresh:()=>Promise<void>;setSearch:(v:string)=>void}
+export const useAppStore=create<State>((set)=>({applications:[],interviews:[],tasks:[],activities:[],loading:true,search:'',setSearch:(search)=>set({search}),refresh:async()=>{set({loading:true});const [applications,interviews,tasks,activities]=await Promise.all([repo.allApplications(true),repo.interviews(),repo.tasks(),repo.activities()]);set({applications,interviews,tasks,activities,loading:false});}}));

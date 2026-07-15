@@ -1,0 +1,7 @@
+import type { ButtonHTMLAttributes, ReactNode } from 'react';
+export const cn=(...x:(string|false|undefined)[])=>x.filter(Boolean).join(' ');
+export function Button({className='',...p}:ButtonHTMLAttributes<HTMLButtonElement>){return <button className={cn('inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition focus:outline-none focus:ring-2 focus:ring-indigo-500 disabled:opacity-50 bg-slate-900 text-white hover:bg-slate-800 dark:bg-white dark:text-slate-900',className)} {...p}/>}
+export function Card({children,className=''}:{children:ReactNode,className?:string}){return <div className={cn('rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900',className)}>{children}</div>}
+export function Badge({children}:{children:ReactNode}){return <span className="inline-flex rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-700 dark:bg-slate-800 dark:text-slate-200">{children}</span>}
+export function Empty({title,body}:{title:string,body:string}){return <div className="py-16 text-center"><div className="mx-auto mb-3 grid h-12 w-12 place-items-center rounded-2xl bg-slate-100 text-xl dark:bg-slate-800">✦</div><h3 className="font-semibold">{title}</h3><p className="mt-1 text-sm text-slate-500">{body}</p></div>}
+export const inputClass='w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 dark:border-slate-700 dark:bg-slate-950';
